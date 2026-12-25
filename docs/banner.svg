@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" role="img" aria-label="compose-flex-mode: a half-opened foldable standing on a table, a film on the upper half and its controls on the lower half">
+  <rect width="1280" height="480" fill="#1D2433"/>
+  <text x="72" y="236" font-family="Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="50" font-weight="700" fill="#FFFFFF">compose-flex-mode</text>
+  <text x="72" y="300" font-family="Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="25" fill="#B9C4DA">Layouts that bend with the device,</text>
+  <text x="72" y="336" font-family="Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="25" fill="#B9C4DA">for flip phones and foldables</text>
+  <path d="M560 424H1280" stroke="#33405A" stroke-width="3"/>
+  <path d="M720 60h420a22 22 0 0 1 22 22v206H698V82a22 22 0 0 1 22-22z" fill="#0B0F18"/>
+  <clipPath id="s"><path d="M724 74h412a12 12 0 0 1 12 12v196H712V86a12 12 0 0 1 12-12z"/></clipPath>
+  <g clip-path="url(#s)">
+    <rect x="712" y="74" width="436" height="208" fill="#F2A65A"/>
+    <rect x="712" y="74" width="436" height="70" fill="#D96C5B"/>
+    <circle cx="930" cy="206" r="46" fill="#FFE3A3"/>
+    <path d="M712 236l90-60 74 50 88-74 92 78 92-46v98H712z" fill="#5B3F66"/>
+    <path d="M712 262l120-34 130 30 90-24 96 28v20H712z" fill="#33284A"/>
+  </g>
+  <path d="M698 288h464l74 124a10 10 0 0 1-9 15H633a10 10 0 0 1-9-15z" fill="#0B0F18"/>
+  <path d="M706 296h448l64 112H642z" fill="#EEF1F7"/>
+  <path d="M704 330h440" stroke="#C6CEDD" stroke-width="7" stroke-linecap="round"/>
+  <path d="M704 330h170" stroke="#D96C5B" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="874" cy="330" r="10" fill="#D96C5B"/>
+  <ellipse cx="930" cy="376" rx="36" ry="21" fill="#1D2433"/>
+  <path d="M921 365v22l24-11z" fill="#FFFFFF"/>
+  <path d="M836 376l20-11v22zM816 376l20-11v22z" fill="#1D2433"/>
+  <path d="M1024 376l-20-11v22zM1044 376l-20-11v22z" fill="#1D2433"/>
+</svg>
