@@ -153,11 +153,39 @@ print(f"{path}: {width}x{height}, {len(data) // 1024} KB, {distinct} distinct sa
 PY
 }
 
+# Width and height of a PNG, smaller side first, such as "1840 2208".
+png_sides() {
+  python3 -c 'import struct, sys; d = open(sys.argv[1], "rb").read(24); print(*sorted(struct.unpack(">II", d[16:24])))' "$1"
+}
+
+# A foldable has two displays, and a plain screencap then prints a warning in front of the PNG.
+# This captures the display that the window manager is using, found by its size.
+grab_screen() {
+  local file="$1" ids id size want
+  ids="$(adb shell dumpsys SurfaceFlinger --display-id | grep -oE '^Display [0-9]+' | cut -d' ' -f2 || true)"
+  if [ "$(printf '%s\n' "$ids" | grep -c .)" -lt 2 ]; then
+    adb exec-out screencap -p > "$file"
+    return 0
+  fi
+  size="$(adb shell dumpsys window displays | grep -oE 'cur=[0-9]+x[0-9]+' | head -1 | cut -d= -f2 | tr -d '\r')"
+  want="$(printf '%s\n' "${size%x*}" "${size#*x}" | sort -n | xargs)"
+  for id in $ids; do
+    adb exec-out screencap -d "$id" -p > "$file"
+    if [ "$(png_sides "$file")" = "$want" ]; then
+      echo "Display $id is in use ($size)"
+      return 0
+    fi
+  done
+  echo "No display matches the current size $size." >&2
+  adb shell dumpsys SurfaceFlinger --display-id >&2
+  exit 1
+}
+
 capture() {
   local name="$1" expected="$2"
   dismiss_system_dialogs
   expect_on_screen "$expected"
-  adb exec-out screencap -p > "$OUT/$name.png"
+  grab_screen "$OUT/$name.png"
   if ! check_png "$OUT/$name.png"; then
     rm -f "$OUT/$name.png"
     exit 1
