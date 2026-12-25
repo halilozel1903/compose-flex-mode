@@ -36,7 +36,7 @@ if [ "${1:-fold}" = fold ]; then
   sleep 3
   scene player flex tabletop-player "Dawn to Dusk"
   scene touchpad flex tabletop-touchpad "Drag to move, tap to pick"
-  scene hinge flex tabletop-hinge "Hinge"
+  scene hinge flex tabletop-hinge "hinge sensor"
   adb shell settings put system user_rotation 0
   sleep 3
   scene player flex book-player "Dawn to Dusk"
