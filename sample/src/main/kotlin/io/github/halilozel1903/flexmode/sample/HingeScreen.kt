@@ -46,7 +46,7 @@ fun HingeScreen() {
         stage = {
             Canvas(Modifier.fillMaxSize()) {
                 val center = Offset(size.width / 2, size.height * 0.55f)
-                val glow = size.minDimension * (0.3f + 0.6f * light)
+                val glow = size.minDimension * (0.25f + 0.2f * light)
                 drawCircle(
                     Brush.radialGradient(listOf(Color(0xFFFFD9A0).copy(alpha = light), Color.Transparent), center, glow),
                     glow,

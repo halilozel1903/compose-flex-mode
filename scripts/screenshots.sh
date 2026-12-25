@@ -9,13 +9,15 @@
 set -euo pipefail
 source "$(dirname "$0")/screenshot-lib.sh"
 
-# Puts the foldable in the state with the given name, such as HALF_OPENED.
+# Puts the foldable in the state with the given name, such as HALF_OPENED, and its hinge at the given angle.
 fold_to() {
   local id
   adb shell cmd device_state print-states
   id="$(adb shell cmd device_state print-states | grep -iE "name='?$1" | grep -oE "identifier=[0-9]+" | head -1 | cut -d= -f2)"
   [ -n "$id" ] || { echo "This emulator has no $1 state." >&2; exit 1; }
   adb shell cmd device_state state "$id"
+  # The state alone leaves the hinge sensor where it was.
+  adb emu sensor set hinge-angle0 "$2"
   sleep 4
 }
 
@@ -29,14 +31,14 @@ scene() {
 install_sample
 set_night_mode light
 if [ "${1:-fold}" = fold ]; then
-  fold_to HALF_OPENED
+  fold_to HALF_OPENED 100
   # Turned so the fold runs from left to right: the pose of a small laptop.
   adb shell settings put system accelerometer_rotation 0
   adb shell settings put system user_rotation 1
   sleep 3
   scene player flex tabletop-player "Dawn to Dusk"
   scene touchpad flex tabletop-touchpad "Drag to move, tap to pick"
-  scene hinge flex tabletop-hinge "hinge sensor"
+  scene hinge flex tabletop-hinge "From the hinge sensor"
   adb shell settings put system user_rotation 0
   sleep 3
   scene player flex book-player "Dawn to Dusk"
